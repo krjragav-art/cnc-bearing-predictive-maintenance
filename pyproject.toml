@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cnc-bearing-predictive-maintenance"
+version = "0.1.0"
+description = "CNC spindle & rolling-element bearing predictive maintenance pipeline with FFT/Hilbert envelope features, ML fault classification, RUL estimation, and live telemetry dashboard."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.12",
+    "scikit-learn>=1.4",
+    "joblib>=1.3",
+    "matplotlib>=3.8",
+    "streamlit>=1.32",
+]
+
+[project.scripts]
+cnc-pdm = "pdm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
